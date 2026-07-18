@@ -1,0 +1,51 @@
+<div class="list-group mt-3">
+
+    <a href="/dashboard/" class="list-group-item list-group-item-action">
+        🏠 Dashboard
+    </a>
+
+    {% if request.user.is_superuser %}
+
+        <a href="/" class="list-group-item list-group-item-action">
+            👨 Employees
+        </a>
+
+        <a href="/leaves/" class="list-group-item list-group-item-action">
+            📝 Leave Management
+        </a>
+
+        <a href="/assets/" class="list-group-item list-group-item-action">
+            💻 Asset Management
+        </a>
+
+        <!-- Attendance Admin -->
+        <a href="/attendance/" class="list-group-item list-group-item-action">
+            🕒 Attendance
+        </a>
+
+        <a href="/admin/" class="list-group-item list-group-item-action">
+            ⚙️ Admin Panel
+        </a>
+
+    {% else %}
+
+        <a href="/accounts/profile/" class="list-group-item list-group-item-action">
+            👤 My Profile
+        </a>
+
+        <a href="/leaves/" class="list-group-item list-group-item-action">
+            📝 My Leaves
+        </a>
+
+        <a href="/assets/" class="list-group-item list-group-item-action">
+            💻 My Assets
+        </a>
+
+        <!-- Attendance Employee -->
+        <a href="/attendance/" class="list-group-item list-group-item-action">
+            🕒 My Attendance
+        </a>
+
+    {% endif %}
+
+</div>

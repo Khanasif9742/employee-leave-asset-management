@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Dashboard</h2>
+
+    <!-- Cards -->
+
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body text-center">
+                    <h5>Total Employees</h5>
+                    <h2>{{ total_employees }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body text-center">
+                    <h5>Active Employees</h5>
+                    <h2>{{ active_employees }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-danger text-white shadow">
+                <div class="card-body text-center">
+                    <h5>Inactive Employees</h5>
+                    <h2>{{ inactive_employees }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-warning text-dark shadow">
+                <div class="card-body text-center">
+                    <h5>Leave Requests</h5>
+                    <h2>{{ total_leave_requests }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h5>Approved Leaves</h5>
+                    <h2>{{ approved_leaves }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h5>Pending Asset Requests</h5>
+                    <h2>{{ pending_assets }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Department Bar Chart -->
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header bg-dark text-white">
+            Department Wise Employees
+        </div>
+
+        <div class="card-body">
+
+            <canvas id="departmentChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- Employee Status Pie Chart -->
+
+    <div class="card shadow mt-4">
+
+        <div class="card-header bg-info text-white">
+            Employee Status
+        </div>
+
+        <div class="card-body">
+
+            <canvas id="statusChart"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const deptCtx = document.getElementById('departmentChart');
+
+new Chart(deptCtx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: {{ departments|safe }},
+
+        datasets: [{
+            label: 'Employees',
+            data: {{ totals|safe }},
+            borderWidth: 1
+        }]
+
+    },
+
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+
+});
+
+
+const statusCtx = document.getElementById('statusChart');
+
+new Chart(statusCtx, {
+
+    type: 'pie',
+
+    data: {
+
+        labels: ['Active', 'Inactive'],
+
+        datasets: [{
+
+            data: [
+                {{ active_employees }},
+                {{ inactive_employees }}
+            ]
+
+        }]
+
+    },
+
+    options: {
+        responsive: true
+    }
+
+});
+
+</script>
+
+{% endblock %}

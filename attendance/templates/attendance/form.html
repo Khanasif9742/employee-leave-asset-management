@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>{{ title|default:"Attendance Form" }}</h3>
+        </div>
+
+        <div class="card-body">
+
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Employee</label>
+                    {{ form.employee }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Date</label>
+                    {{ form.date }}
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Check In</label>
+                        {{ form.check_in }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Check Out</label>
+                        {{ form.check_out }}
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Remarks</label>
+                    {{ form.remarks }}
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save Attendance
+                </button>
+
+                <a href="{% url 'attendance_list' %}" class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

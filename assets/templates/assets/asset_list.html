@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h1 class="mb-4">Asset Requests</h1>
+
+    <a href="{% url 'asset_request' %}" class="btn btn-success mb-3">
+        + Request New Asset
+    </a>
+
+    <table class="table table-bordered table-striped table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>Employee</th>
+                <th>Asset</th>
+                <th>Status</th>
+                <th width="220">Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for asset in assets %}
+
+            <tr>
+
+                <td>{{ asset.employee.username }}</td>
+
+                <td>{{ asset.asset_name }}</td>
+
+                <td>
+
+                    {% if asset.status == "Approved" %}
+
+                        <span class="badge bg-success">
+                            Approved
+                        </span>
+
+                    {% elif asset.status == "Rejected" %}
+
+                        <span class="badge bg-danger">
+                            Rejected
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">
+                            Pending
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if asset.status == "Pending" %}
+
+                        <a href="{% url 'approve_asset' asset.id %}"
+                           class="btn btn-success btn-sm">
+                            Approve
+                        </a>
+
+                        <a href="{% url 'reject_asset' asset.id %}"
+                           class="btn btn-danger btn-sm">
+                            Reject
+                        </a>
+
+                    {% else %}
+
+                        <span class="text-muted">
+                            No Action
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        {% empty %}
+
+            <tr>
+
+                <td colspan="4" class="text-center">
+                    No Asset Requests Found
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

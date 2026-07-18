@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Employee Management</h2>
+    <p>User: {{ request.user.username }}</p>
+<p>Superuser: {{ request.user.is_superuser }}</p>
+
+    <!-- Search Form -->
+    <form method="GET" class="row mb-3">
+
+        <div class="col-md-4">
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Search Employee"
+                   value="{{ request.GET.search }}">
+        </div>
+
+        <div class="col-md-3">
+            <input type="text"
+                   name="department"
+                   class="form-control"
+                   placeholder="Department"
+                   value="{{ request.GET.department }}">
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+
+        <div class="col-md-2">
+            <a href="{% url 'employee_list' %}" class="btn btn-secondary w-100">
+                Clear
+            </a>
+        </div>
+
+    </form>
+
+    <!-- Admin Buttons -->
+    {% if request.user.is_superuser %}
+
+    <div class="mb-3">
+
+        <a href="{% url 'employee_add' %}" class="btn btn-success">
+            + Add Employee
+        </a>
+
+        <a href="{% url 'export_excel' %}" class="btn btn-primary">
+            Export Excel
+        </a>
+
+        <a href="{% url 'export_pdf' %}" class="btn btn-danger">
+            Export PDF
+        </a>
+
+    </div>
+
+    {% endif %}
+
+    <!-- Employee Table -->
+
+    <table class="table table-bordered table-hover table-striped">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Phone</th>
+                <th>Status</th>
+                <th width="250">Action</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for employee in employees %}
+
+            <tr>
+
+                <td>{{ employee.employee_id }}</td>
+
+                <td>
+
+                    {% if employee.photo %}
+                        <img src="{{ employee.photo.url }}"
+                             width="60"
+                             height="60"
+                             class="rounded-circle border">
+                    {% else %}
+                        No Photo
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a href="{% url 'employee_detail' employee.id %}">
+                        {{ employee.username }}
+                    </a>
+
+                </td>
+
+                <td>{{ employee.department }}</td>
+
+                <td>{{ employee.phone }}</td>
+
+                <td>
+
+                    {% if employee.status == "Active" %}
+                        <span class="badge bg-success">
+                            Active
+                        </span>
+                    {% else %}
+                        <span class="badge bg-danger">
+                            Inactive
+                        </span>
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a href="{% url 'employee_detail' employee.id %}"
+                       class="btn btn-info btn-sm">
+                        View
+                    </a>
+
+                    {% if request.user.is_superuser %}
+
+                    <a href="{% url 'employee_edit' employee.id %}"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'employee_delete' employee.id %}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this employee?')">
+                        Delete
+                    </a>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        {% empty %}
+
+            <tr>
+
+                <td colspan="7" class="text-center text-danger">
+                    No Employees Found
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <!-- Pagination -->
+
+    <nav>
+
+        <ul class="pagination justify-content-center">
+
+            {% if employees.has_previous %}
+
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?page={{ employees.previous_page_number }}&search={{ request.GET.search }}&department={{ request.GET.department }}">
+                        Previous
+                    </a>
+                </li>
+
+            {% endif %}
+
+            {% for num in employees.paginator.page_range %}
+
+                {% if employees.number == num %}
+
+                    <li class="page-item active">
+                        <span class="page-link">{{ num }}</span>
+                    </li>
+
+                {% else %}
+
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?page={{ num }}&search={{ request.GET.search }}&department={{ request.GET.department }}">
+                            {{ num }}
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            {% endfor %}
+
+            {% if employees.has_next %}
+
+                <li class="page-item">
+                    <a class="page-link"
+                       href="?page={{ employees.next_page_number }}&search={{ request.GET.search }}&department={{ request.GET.department }}">
+                        Next
+                    </a>
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+</div>
+
+{% endblock %}

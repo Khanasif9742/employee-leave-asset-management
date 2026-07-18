@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Attendance</title>
+</head>
+<body>
+
+<h2>Are you sure?</h2>
+
+<p>Delete this attendance?</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button type="submit">Delete</button>
+
+</form>
+
+<a href="{% url 'attendance_list' %}">Cancel</a>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Asset Request</title>
+</head>
+
+<body>
+
+<h1>Request Asset</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button type="submit">
+
+Request Asset
+
+</button>
+
+</form>
+
+<br>
+
+<a href="{% url 'asset_list' %}">
+
+View Requests
+
+</a>
+
+</body>
+</html>
